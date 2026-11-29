@@ -36,6 +36,7 @@ function buildCard(t) {
     : `<div class="tutor-avatar">${safe(initials)}</div>`;
   const ratingText = t.reviewCount > 0 && t.rating > 0 ? `★ ${t.rating}` : 'New';
   const priceText = t.rate > 0 ? `LKR ${t.rate.toLocaleString()}` : 'Rate not specified';
+  const profileUrl = `tutor-profile.html?tutorId=${encodeURIComponent(t.id)}`;
 
   card.innerHTML = `
     <div class="tutor-card-top">
@@ -51,6 +52,7 @@ function buildCard(t) {
     <div class="tutor-footer">
       <strong class="price">${safe(priceText)}<span>${t.rate > 0 ? '/hr' : ''}</span></strong>
       <div class="tutor-actions">
+        <a href="${safe(profileUrl)}" class="btn btn-outline view-profile-btn">View Profile</a>
         <button type="button" class="btn btn-primary book-tutor-btn">Book Now</button>
         <button type="button" class="btn btn-outline chat-tutor-btn">Chat with Tutor</button>
       </div>

@@ -1,6 +1,6 @@
 import { auth, db } from "./firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { doc, getDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const form = document.getElementById("bookingForm");
 if (!form) {
@@ -125,35 +125,39 @@ form.addEventListener("submit", async (event) => {
     }
 
     try {
-        const idToken = await currentUser.getIdToken();
-        const response = await fetch("http://localhost:5000/api/bookings", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${idToken}`,
-            },
-            body: JSON.stringify({
-                parentId: currentUser.uid,
-                parentName:
-                    document.getElementById("parentName")?.value.trim() ||
-                    currentProfile.name ||
-                    currentUser.email ||
-                    "Parent User",
-                tutorId: selectedTutor.id,
-                tutorName: selectedTutor.name || "",
-                subject: document.getElementById("subject")?.value.trim() || selectedTutor.subjects || "",
-                grade: document.getElementById("grade")?.value.trim() || selectedTutor.gradeLevels || "",
-                preferredDate: document.getElementById("date")?.value || "",
-                preferredTime: document.getElementById("time")?.value || "",
-                location: document.getElementById("location")?.value.trim() || "",
-                message: document.getElementById("message")?.value.trim() || "",
-            }),
-        });
+        const booking = {
+            parentId: currentUser.uid,
+            parentName:
+                document.getElementById("parentName")?.value.trim() ||
+                currentProfile.name ||
+                currentUser.email ||
+                "Parent User",
+            tutorId: selectedTutor.id,
+            tutorName: selectedTutor.name || "",
+            subject: document.getElementById("subject")?.value.trim() || selectedTutor.subjects || "",
+            grade: document.getElementById("grade")?.value.trim() || selectedTutor.gradeLevels || "",
+            preferredDate: document.getElementById("date")?.value || "",
+            preferredTime: document.getElementById("time")?.value || "",
+            location: document.getElementById("location")?.value.trim() || "",
+            message: document.getElementById("message")?.value.trim() || "",
+        };
 
-        const result = await response.json();
-        if (!response.ok || !result.success) {
-            throw new Error(result.error || "Booking request could not be submitted.");
+        const requiredFields = [
+            "parentName", "tutorId", "tutorName", "subject",
+            "grade", "preferredDate", "preferredTime", "location",
+        ];
+        const missingFields = requiredFields.filter(
+            (field) => typeof booking[field] !== "string" || booking[field].trim().length === 0,
+        );
+        if (missingFields.length > 0) {
+            throw new Error(`Required fields are missing: ${missingFields.join(", ")}.`);
         }
+
+        await addDoc(collection(db, "bookings"), {
+            ...booking,
+            status: "pending",
+            createdAt: serverTimestamp(),
+        });
 
         showStatus("Booking request submitted successfully. Redirecting to your dashboard.");
         form.reset();

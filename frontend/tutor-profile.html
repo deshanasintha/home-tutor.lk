@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutor Profile | TutorLink LK</title>
+<link rel="stylesheet" href="css/auth-booking.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">TL</span>
+        <span>
+          TutorLink LK
+          <span class="brand-tag">Home Tutor Finding Platform</span>
+        </span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="parent-dashboard.html">Dashboard</a>
+        <a href="search-tutors.html">Search Tutors</a>
+        <a href="index.html">Home</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="search-tutors.html" class="btn btn-outline btn-sm">Back to Search</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== TUTOR PROFILE ===================== -->
+  <main class="booking-section">
+    <div class="container">
+
+      <div class="auth-header" style="margin-bottom: var(--space-lg); text-align: left;">
+        <span class="eyebrow">Tutor Profile</span>
+        <h1 id="profileName">Loading tutor...</h1>
+        <p id="profileStatus" role="status" aria-live="polite">Loading tutor profile...</p>
+      </div>
+
+      <section class="card" id="profileCard" hidden style="padding: var(--space-lg);">
+
+        <div class="tutor-summary-top">
+          <div class="tutor-summary-avatar" id="profileAvatar">--</div>
+          <div>
+            <h3 id="profileName2"></h3>
+            <p id="profileQualification"></p>
+          </div>
+        </div>
+
+        <div class="summary-detail-list">
+          <div class="summary-detail-row">
+            <span class="label">Subjects</span>
+            <span class="value" id="profileSubjects">—</span>
+          </div>
+          <div class="summary-detail-row">
+            <span class="label">Grades</span>
+            <span class="value" id="profileGrades">—</span>
+          </div>
+          <div class="summary-detail-row">
+            <span class="label">District</span>
+            <span class="value" id="profileDistrict">—</span>
+          </div>
+          <div class="summary-detail-row">
+            <span class="label">Experience</span>
+            <span class="value" id="profileExperience">—</span>
+          </div>
+          <div class="summary-detail-row">
+            <span class="label">Teaching mode</span>
+            <span class="value" id="profileMode">—</span>
+          </div>
+          <div class="summary-detail-row">
+            <span class="label">Languages</span>
+            <span class="value" id="profileLanguages">—</span>
+          </div>
+        </div>
+
+        <div class="summary-rate-box">
+          <div class="rate-amount" id="profileRate">—</div>
+          <div class="rate-unit">per hour</div>
+        </div>
+
+        <div id="profileBioWrap" hidden style="margin-top: var(--space-md);">
+          <p class="summary-heading">About the tutor</p>
+          <p id="profileBio"></p>
+        </div>
+
+        <a href="search-tutors.html" id="requestLink" class="btn btn-primary btn-block" style="margin-top: var(--space-md);">Request a Session</a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 TutorLink LK. Connecting parents with trusted home tutors island-wide.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/tutor-profile.js"></script>
+
+</body>
+</html>

@@ -1,11 +1,6 @@
 /* =====================================================
    TutorLink LK — Auth & Booking Module Stylesheet
    Author: Member 4 (Login / Forgot Password / Booking Request)
-   NOTE: Design tokens below are kept IDENTICAL to the
-   platform's shared palette (as used in the Parent Module's
-   parent.css) so every page looks like one product. If
-   Member 1's index.html defines different exact values,
-   update the CSS variables here to match theirs.
    ===================================================== */
 
 /* ---------- Google Font (Poppins + Inter) ---------- */
@@ -272,7 +267,8 @@ button, input, select{ font-family: inherit; font-size: inherit; }
   background: var(--color-surface);
 }
 
-.form-group select{ appearance: none;
+.form-group select{
+  appearance: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%23647089' stroke-width='2' fill='none' fill-rule='evenodd'/></svg>");
   background-repeat: no-repeat;
   background-position: right 14px center;
@@ -293,8 +289,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 /* ---------- Auth (login / forgot password / register) layout ---------- */
 .auth-section{
   padding: var(--space-2xl) 0;
-  /* Image Background setup with dark overlay */
-  background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), 
+  background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)),
               url('../assets/images/LoginPage.jpg') no-repeat center center / cover;
   background-attachment: fixed;
   min-height: calc(100vh - 75px);
@@ -326,20 +321,20 @@ button, input, select{ font-family: inherit; font-size: inherit; }
   margin-bottom: var(--space-md);
 }
 
-.auth-header h1{ 
-  font-size: 1.9rem; 
-  margin-bottom: var(--space-sm); 
-  color: #ffffff; 
+.auth-header h1{
+  font-size: 1.9rem;
+  margin-bottom: var(--space-sm);
+  color: #ffffff;
   text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
-.auth-header p{ 
-  color: rgba(255, 255, 255, 0.9); 
+.auth-header p{
+  color: rgba(255, 255, 255, 0.9);
   text-shadow: 0 1px 3px rgba(0,0,0,0.3);
 }
 
-.auth-card{ 
-  padding: var(--space-xl); 
+.auth-card{
+  padding: var(--space-xl);
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
@@ -581,6 +576,47 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .summary-rate-box .rate-unit{ font-size: 0.78rem; color: var(--color-text-muted); }
 
+/* Fee Breakdown Box */
+.fee-breakdown-box{
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.fee-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.fee-row strong{
+  color: var(--color-text);
+}
+
+.fee-total-row{
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.98rem;
+  color: var(--color-text);
+}
+
+.fee-total-row strong{
+  color: var(--color-primary-dark);
+  font-size: 1.05rem;
+}
+
+.fee-note{
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+}
+
 /* Booking form card */
 .booking-form-card{ padding: var(--space-xl); }
 
@@ -658,7 +694,6 @@ button, input, select{ font-family: inherit; font-size: inherit; }
   font-weight: 800;
   line-height: 1;
 
-  /* Google colours */
   background: conic-gradient(
     from -45deg,
     #4285F4 0deg 90deg,

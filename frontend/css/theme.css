@@ -172,3 +172,95 @@ html[data-theme="dark"] .card h2,
 html[data-theme="dark"] .card h3 {
     color: #ffffff !important;
 }
+
+
+
+/* =====================================================
+   FIX 1: Light Mode Booking Header Text Visibility
+   ===================================================== */
+html:not([data-theme="dark"]) .booking-section .auth-header .eyebrow {
+  background: var(--theme-surface-soft);
+  color: var(--theme-primary);
+}
+
+html:not([data-theme="dark"]) .booking-section .auth-header h1 {
+  color: var(--theme-ink);
+  text-shadow: none;
+}
+
+html:not([data-theme="dark"]) .booking-section .auth-header p {
+  color: var(--theme-muted);
+  text-shadow: none;
+}
+
+/* =====================================================
+   FIX 2: Dark Mode Headings & Paragraphs (Override #000)
+   ===================================================== */
+html[data-theme="dark"] .booking-section .auth-header .eyebrow {
+  background: var(--theme-surface-soft);
+  color: #edf7f4;
+}
+
+html[data-theme="dark"] .page-header h1,
+html[data-theme="dark"] .page-header h2,
+html[data-theme="dark"] .booking-section .auth-header h1,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .summary-detail-row .value {
+  color: var(--theme-ink) !important;
+}
+
+html[data-theme="dark"] .page-header p,
+html[data-theme="dark"] .booking-section .auth-header p,
+html[data-theme="dark"] p,
+html[data-theme="dark"] .summary-detail-row .label {
+  color: var(--theme-muted) !important;
+}
+
+/* =====================================================
+   FIX 3: Dark Mode Input, Date, Time, Select & Typed Text
+   ===================================================== */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] input[type="date"],
+html[data-theme="dark"] input[type="time"],
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="tel"] {
+  background-color: #193640 !important;
+  color: #edf7f4 !important;
+  -webkit-text-fill-color: #edf7f4 !important;
+  border-color: var(--theme-line) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #9fb3b8 !important;
+  -webkit-text-fill-color: #9fb3b8 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] select option {
+  background-color: #142936;
+  color: #edf7f4;
+}
+
+/* Date & Time picker icons/text in dark mode */
+html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.85;
+}
+
+/* Selected Tutor Rate Box in Dark Mode */
+html[data-theme="dark"] .summary-rate-box {
+  background: var(--theme-surface-soft);
+}
+
+html[data-theme="dark"] .summary-rate-box .rate-amount {
+  color: #edf7f4;
+}

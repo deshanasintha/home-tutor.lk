@@ -84,19 +84,35 @@
             <div class="rate-unit">per hour</div>
           </div>
 
+          <div class="fee-breakdown-box" id="feeBreakdownBox">
+            <div class="fee-row">
+              <span>Duration</span>
+              <strong id="summaryDurationLabel">—</strong>
+            </div>
+            <div class="fee-row">
+              <span>Sessions</span>
+              <strong id="summarySessionsLabel">1</strong>
+            </div>
+            <div class="fee-row fee-total-row">
+              <span>Estimated Total</span>
+              <strong id="estimatedTotalDisplay">—</strong>
+            </div>
+            <p class="fee-note" id="feeNoteText">Select duration to calculate estimated total.</p>
+          </div>
+
           <a href="tutor-profile.html" id="viewProfileLink" class="btn btn-outline btn-block" style="margin-top: var(--space-md);">View Full Profile</a>
         </aside>
 
         <!-- ---------- BOOKING FORM ---------- -->
         <section class="card booking-form-card">
-          <!-- Added id="bookingForm" here -->
           <form id="bookingForm" action="#" method="post">
 
-            <!-- Hidden Inputs for Tutor Details -->
+            <!-- Hidden Inputs for Tutor Details & Fee -->
             <input type="hidden" id="tutorId" name="tutorId">
             <input type="hidden" id="tutorName" name="tutorName">
             <input type="hidden" id="subject" name="subject">
             <input type="hidden" id="grade" name="grade">
+            <input type="hidden" id="estimatedTotalInput" name="estimatedTotal">
             <p id="tutorLoadStatus" role="status" aria-live="polite">Loading selected tutor...</p>
 
             <!-- Parent Details -->
@@ -117,12 +133,12 @@
             <p class="form-section-title">Session Preferences</p>
             <div class="form-grid">
               <div class="form-group">
-                <label for="preferredDate">Preferred Date</label>
+                <label for="date">Preferred Date</label>
                 <input type="date" id="date" name="preferredDate" required>
               </div>
 
               <div class="form-group">
-                <label for="preferredTime">Preferred Time</label>
+                <label for="time">Preferred Time</label>
                 <input type="time" id="time" name="preferredTime" required>
               </div>
 
@@ -130,11 +146,31 @@
                 <label for="duration">Preferred Duration</label>
                 <select id="duration" name="duration" required>
                   <option value="">Select Duration</option>
-                  <option>30 minutes</option>
-                  <option>1 hour</option>
-                  <option>1.5 hours</option>
-                  <option>2 hours</option>
-                  <option>2+ hours (specify in message)</option>
+                  <option value="0.5" data-label="30 minutes">30 minutes</option>
+                  <option value="1" data-label="1 hour">1 hour</option>
+                  <option value="1.5" data-label="1.5 hours">1.5 hours</option>
+                  <option value="2" data-label="2 hours">2 hours</option>
+                  <option value="2" data-label="2+ hours (specify in message)" data-custom="true">2+ hours (specify in message)</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="sessionsCount">Number of Sessions</label>
+                <select id="sessionsCount" name="sessionsCount" required>
+                  <option value="1" selected>1 Session (Single / Trial)</option>
+                  <option value="4">4 Sessions (1 / week)</option>
+                  <option value="8">8 Sessions (2 / week)</option>
+                  <option value="12">12 Sessions (3 / week)</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="paymentMethod">Preferred Payment Method</label>
+                <select id="paymentMethod" name="paymentMethod" required>
+                  <option value="">Select Payment Method</option>
+                  <option value="Cash after session">Cash after session</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="Online Payment">Online Payment</option>
                 </select>
               </div>
             </div>
@@ -186,7 +222,6 @@
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/app.js"></script>
   <script type="module">
-    // "View Full Profile" link ekata tutorId eka ekathu karanawa
     const tutorId = new URLSearchParams(window.location.search).get("tutorId");
     const profileLink = document.getElementById("viewProfileLink");
     if (profileLink && tutorId) profileLink.href = "tutor-profile.html?tutorId=" + encodeURIComponent(tutorId);

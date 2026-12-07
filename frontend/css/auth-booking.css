@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
-/* ---------- Design Tokens ---------- */
+/* -- Design Tokens -- */
 :root{
   /* Brand colors */
   --color-primary:        #2E5AAC;   /* deep education blue  */
@@ -46,7 +46,7 @@
   --container-width: 1180px;
 }
 
-/* ---------- Reset ---------- */
+/* -- Reset -- */
 *, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
 
 html{ scroll-behavior: smooth; }
@@ -143,7 +143,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .header-actions{ display: flex; align-items: center; gap: var(--space-md); }
 
-/* ---------- Buttons ---------- */
+/* -- Buttons -- */
 .btn{
   display: inline-flex;
   align-items: center;
@@ -191,7 +191,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 .btn-block{ width: 100%; }
 .btn-sm{ padding: 8px 18px; font-size: 0.85rem; }
 
-/* ---------- Cards ---------- */
+/* -- Cards -- */
 .card{
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -201,7 +201,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .card-padded{ padding: var(--space-lg); }
 
-/* ---------- Forms ---------- */
+/* -- Forms -- */
 .form-section-title{
   font-size: 1rem;
   font-weight: 600;
@@ -425,7 +425,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .back-home-link:hover{ color: var(--color-accent); }
 
-/* -- Forgot Password — security visual -- */
+/* ---------- Forgot Password — security visual ---------- */
 .security-icon-wrap{
   width: 68px;
   height: 68px;
@@ -490,7 +490,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
   justify-content: center;
 }
 
-/* ---------- Booking Request Page ---------- */
+/* -- Booking Request Page -- */
 .booking-section{ padding: var(--space-xl) 0 var(--space-2xl); }
 
 .booking-layout{
@@ -622,7 +622,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .form-actions .btn{ flex: 1; }
 
-/*==RESPONSIVE== */
+/* == RESPONSIVE == */
 
 /* Tablet */
 @media (max-width: 992px){

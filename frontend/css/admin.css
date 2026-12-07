@@ -1,10 +1,3 @@
-/* =====================================================
-   TutorLink LK — Admin Module Stylesheet (Enhanced 2026)
-   Author: Member 5 (Admin Dashboard Refined)
-   Design Tokens: Shared Palette Compatible
-   ===================================================== */
-
-/* ---------- Google Font (Poppins + Inter) ---------- */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 /* ---------- Design Tokens ---------- */
@@ -181,9 +174,7 @@ button, input, select { font-family: inherit; font-size: inherit; }
 .badge-danger  { background: var(--color-danger-bg);  color: #B91C1C; }
 .badge-neutral { background: var(--color-primary-light); color: var(--color-primary); }
 
-/* =====================================================
-   ADMIN SHELL LAYOUT
-   ===================================================== */
+/* ==ADMIN SHELL LAYOUT== */
 
 .admin-shell {
   display: grid;
@@ -191,7 +182,7 @@ button, input, select { font-family: inherit; font-size: inherit; }
   min-height: 100vh;
 }
 
-/* ---------- Sidebar Navigation ---------- */
+/* -- Sidebar Navigation -- */
 .admin-sidebar {
   background: linear-gradient(180deg, #183263 0%, var(--color-primary-dark) 100%);
   color: #DCE6FA;
@@ -298,7 +289,7 @@ button, input, select { font-family: inherit; font-size: inherit; }
   color: #FECACA;
 }
 
-/* ---------- Main Workspace ---------- */
+/* -- Main Workspace -- */
 .admin-main {
   padding: 0 0 var(--space-2xl);
   overflow-x: hidden;
@@ -433,7 +424,7 @@ button, input, select { font-family: inherit; font-size: inherit; }
 
 .stat-card .stat-label { font-size: 0.82rem; color: var(--color-text-muted); }
 
-/* ---------- Modern Filter & Table Card ---------- */
+/* -- Modern Filter & Table Card -- */
 .table-card {
   padding: var(--space-md);
   overflow-x: auto;
@@ -593,9 +584,7 @@ button, input, select { font-family: inherit; font-size: inherit; }
 .verify-card-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-xs); }
 .verify-card-actions .btn { flex: 1; }
 
-/* =====================================================
-   RESPONSIVE DESIGN
-   ===================================================== */
+/*== RESPONSIVE DESIGN == */
 
 @media (max-width: 1100px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }

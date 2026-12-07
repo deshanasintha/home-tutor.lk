@@ -1,9 +1,3 @@
-/* =====================================================
-   TutorLink LK — Auth & Booking Module Stylesheet
-   Author: Member 4 (Login / Forgot Password / Booking Request)
-   ===================================================== */
-
-/* ---------- Google Font (Poppins + Inter) ---------- */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 /* ---------- Design Tokens ---------- */
@@ -84,7 +78,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
   padding: 0 var(--space-lg);
 }
 
-/* ---------- Site Header (shared look across platform) ---------- */
+/* -- Site Header (shared look across platform) -- */
 .site-header{
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
@@ -286,7 +280,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .checkbox-row input{ width: 16px; height: 16px; accent-color: var(--color-primary); }
 
-/* ---------- Auth (login / forgot password / register) layout ---------- */
+/* -- Auth (login / forgot password / register) layout -- */
 .auth-section{
   padding: var(--space-2xl) 0;
   background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)),
@@ -431,7 +425,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .back-home-link:hover{ color: var(--color-accent); }
 
-/* ---------- Forgot Password — security visual ---------- */
+/* -- Forgot Password — security visual -- */
 .security-icon-wrap{
   width: 68px;
   height: 68px;
@@ -628,9 +622,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .form-actions .btn{ flex: 1; }
 
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
+/*==RESPONSIVE== */
 
 /* Tablet */
 @media (max-width: 992px){
@@ -656,7 +648,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
   .auth-row-between{ flex-direction: column; align-items: flex-start; }
 }
 
-/* ---------- Footer (shared) ---------- */
+/* -- Footer (shared) -- */
 .site-footer{
   background: var(--color-primary-dark);
   color: #C9D6EE;
@@ -668,7 +660,7 @@ button, input, select{ font-family: inherit; font-size: inherit; }
 
 .site-footer a{ color: #fff; font-weight: 600; }
 
-/* ===================== GOOGLE LOGIN BUTTON ===================== */
+/* == GOOGLE LOGIN BUTTON == */
 
 .btn-google {
   background: #ffffff;

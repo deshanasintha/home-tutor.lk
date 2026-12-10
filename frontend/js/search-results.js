@@ -26,6 +26,18 @@ const safe = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => (
 // subjects array ekak hari, "Maths, Science" wage text ekak hari ekama widiyata ganna
 const toText = (value) => (Array.isArray(value) ? value.join(', ') : (typeof value === 'string' ? value : ''));
 
+// Firestore data walin tutor Online da Offline da kiyala ganna
+function resolveOnlineStatus(u, daysText) {
+  if (typeof u.isOnline === 'boolean') return u.isOnline;
+  if (typeof u.online === 'boolean') return u.online;
+  if (typeof u.status === 'string') {
+    const s = u.status.trim().toLowerCase();
+    if (s === 'online' || s === 'active') return true;
+    if (s === 'offline' || s === 'inactive') return false;
+  }
+  return daysText.includes('online');
+}
+
 function buildCard(t) {
   const card = document.createElement('article');
   card.className = 'tutor-card card';
@@ -37,6 +49,8 @@ function buildCard(t) {
   const ratingText = t.reviewCount > 0 && t.rating > 0 ? `★ ${t.rating}` : 'New';
   const priceText = t.rate > 0 ? `LKR ${t.rate.toLocaleString()}` : 'Rate not specified';
   const profileUrl = `tutor-profile.html?tutorId=${encodeURIComponent(t.id)}`;
+  const statusLabel = t.isOnline ? 'Online' : 'Offline';
+  const statusClass = t.isOnline ? 'is-online' : 'is-offline';
 
   card.innerHTML = `
     <div class="tutor-card-top">
@@ -55,6 +69,7 @@ function buildCard(t) {
         <a href="${safe(profileUrl)}" class="btn btn-outline view-profile-btn">View Profile</a>
         <button type="button" class="btn btn-primary book-tutor-btn">Book Now</button>
         <button type="button" class="btn btn-outline chat-tutor-btn">Chat with Tutor</button>
+        <button type="button" class="btn status-toggle-btn ${statusClass}" aria-pressed="${t.isOnline}">${statusLabel}</button>
       </div>
     </div>
   `;
@@ -64,6 +79,16 @@ function buildCard(t) {
   });
   card.querySelector('.chat-tutor-btn').addEventListener('click', () => {
     window.handleChatTutor(t.id);
+  });
+
+  const statusBtn = card.querySelector('.status-toggle-btn');
+  statusBtn.addEventListener('click', () => {
+    t.isOnline = !t.isOnline;
+    const nextLabel = t.isOnline ? 'Online' : 'Offline';
+    statusBtn.textContent = nextLabel;
+    statusBtn.setAttribute('aria-pressed', String(t.isOnline));
+    statusBtn.classList.toggle('is-online', t.isOnline);
+    statusBtn.classList.toggle('is-offline', !t.isOnline);
   });
 
   return card;
@@ -119,6 +144,7 @@ async function loadTutors() {
       .map((d) => ({ id: d.id, ...d.data() }))
       .filter((u) => u.role === 'tutor')
       .map((u) => {
+        const daysText = toText(u.days).toLowerCase();
         const tutor = {
           id: u.id,
           name: u.name || u.fullName || 'Tutor name not provided',
@@ -130,7 +156,8 @@ async function loadTutors() {
           rating: Number(u.rating) || 0,
           reviewCount: Number(u.reviewCount) || 0,
           experience: Number(u.experience) || 0,
-          days: toText(u.days).toLowerCase()
+          days: daysText,
+          isOnline: resolveOnlineStatus(u, daysText)
         };
         tutor.card = buildCard(tutor);
         return tutor;
@@ -171,12 +198,11 @@ window.handleChatTutor = (tutorId) => {
   }
   window.location.href = `chat.html?tutorId=${encodeURIComponent(tutorId)}`;
 };
+
 // Home page eken enakota (chips click karama) filter eka set karanna
 const params = new URLSearchParams(window.location.search);
 if (params.get('subject')) subjectFilter.value = params.get('subject');
 if (params.get('grade')) gradeFilter.value = params.get('grade');
 if (params.get('district')) districtFilter.value = params.get('district');
-
-loadTutors();
 
 loadTutors();

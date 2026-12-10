@@ -759,3 +759,21 @@ html[data-theme="dark"] .search-hero h1 {
 html[data-theme="dark"] .search-hero p {
     color: #475569 !important;
 }
+
+.tutor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-toggle-btn.is-online {
+  background-color: #e6f4ea;
+  color: #137333;
+  border-color: #34a853;
+}
+
+.status-toggle-btn.is-offline {
+  background-color: #f1f3f4;
+  color: #5f6368;
+  border-color: #dadce0;
+}

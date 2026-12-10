@@ -1,8 +1,8 @@
-/* Page eka load wenakota hero eka mathu wela enawa */
+/* The hero section pops up as the page loads */
 .hero-copy { animation: fadeUp 0.8s ease both; }
 .hero-image-wrapper { animation: fadeUp 0.8s ease 0.2s both; }
 
-/* Hero image eka hemin hemin uda palla yanawa */
+/* The hero image gently floats up and down */
 .hero-img { animation: floaty 4s ease-in-out infinite; }
 
 @keyframes fadeUp {
@@ -15,7 +15,7 @@
   50%      { transform: translateY(-10px); }
 }
 
-/* Scroll karanakota sections mathu wenawa */
+/* Sections fade in as you scroll */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -26,7 +26,7 @@
   transform: none;
 }
 
-/* Cards walata mouse ekak ayeth karakota */
+/* When you hover the mouse over the cards... */
 .period-card, .step-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -41,11 +41,11 @@
 .btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .btn:hover { transform: translateY(-2px); }
 
-/* Firebase walin enawa tutor cards mathu wenawa */
+/* Tutor cards fetched from Firebase appear */
 .tutors-grid > *, .tutor-grid > * {
   animation: fadeUp 0.6s ease both;
 }
-/* Dark mode eka wattakara wage pirenna */
+/*dark mode fills the screen with a circular reveal.*/
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

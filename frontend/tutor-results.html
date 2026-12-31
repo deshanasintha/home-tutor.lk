@@ -165,7 +165,7 @@
         <div class="tutor-list">
 
           <!-- Tutor 1 -->
-          <article class="tutor-card card card-hover" data-tutor-card data-subject="mathematics" data-district="colombo" data-grade="grade-6-9" data-price="1800" data-rating="4.9" data-availability="weekday-evening weekend-morning" data-mode="hybrid">
+          <article class="tutor-card card card-hover" data-tutor-card data-tutor-id="tutor-1" data-subject="mathematics" data-district="colombo" data-grade="grade-6-9" data-price="1800" data-rating="4.9" data-availability="weekday-evening weekend-morning" data-mode="hybrid">
             <div class="tutor-avatar-placeholder">NP</div>
             <div class="tutor-info">
               <div class="tutor-name-row">
@@ -217,6 +217,7 @@
                 <span>per hour</span>
               </div>
               <div class="tutor-card-actions">
+                <button type="button" class="btn btn-outline shortlist-btn" data-shortlist-btn aria-pressed="false">♡ Save</button>
                 <a href="tutor-profile.html" class="btn btn-outline">View Profile</a>
                 <a href="tutor-profile.html" class="btn btn-primary">Send Request</a>
               </div>
@@ -224,7 +225,7 @@
           </article>
 
           <!-- Tutor 2 -->
-          <article class="tutor-card card card-hover" data-tutor-card data-subject="mathematics science" data-district="colombo" data-grade="grade-6-9" data-price="1500" data-rating="4.6" data-availability="weekend-morning weekend-afternoon" data-mode="home-visit">
+          <article class="tutor-card card card-hover" data-tutor-card data-tutor-id="tutor-2" data-subject="mathematics science" data-district="colombo" data-grade="grade-6-9" data-price="1500" data-rating="4.6" data-availability="weekend-morning weekend-afternoon" data-mode="home-visit">
             <div class="tutor-avatar-placeholder">SR</div>
             <div class="tutor-info">
               <div class="tutor-name-row">
@@ -276,6 +277,7 @@
                 <span>per hour</span>
               </div>
               <div class="tutor-card-actions">
+                <button type="button" class="btn btn-outline shortlist-btn" data-shortlist-btn aria-pressed="false">♡ Save</button>
                 <a href="tutor-profile.html" class="btn btn-outline">View Profile</a>
                 <a href="tutor-profile.html" class="btn btn-primary">Send Request</a>
               </div>
@@ -283,7 +285,7 @@
           </article>
 
           <!-- Tutor 3 -->
-          <article class="tutor-card card card-hover" data-tutor-card data-subject="mathematics" data-district="colombo" data-grade="ol" data-price="2200" data-rating="5" data-availability="weekday-evening weekend-afternoon" data-mode="hybrid">
+          <article class="tutor-card card card-hover" data-tutor-card data-tutor-id="tutor-3" data-subject="mathematics" data-district="colombo" data-grade="ol" data-price="2200" data-rating="5" data-availability="weekday-evening weekend-afternoon" data-mode="hybrid">
             <div class="tutor-avatar-placeholder">KJ</div>
             <div class="tutor-info">
               <div class="tutor-name-row">
@@ -336,6 +338,7 @@
                 <span>per hour</span>
               </div>
               <div class="tutor-card-actions">
+                <button type="button" class="btn btn-outline shortlist-btn" data-shortlist-btn aria-pressed="false">♡ Save</button>
                 <a href="tutor-profile.html" class="btn btn-outline">View Profile</a>
                 <a href="tutor-profile.html" class="btn btn-primary">Send Request</a>
               </div>
@@ -343,7 +346,7 @@
           </article>
 
           <!-- Tutor 4 -->
-          <article class="tutor-card card card-hover" data-tutor-card data-subject="mathematics english" data-district="colombo" data-grade="grade-1-5" data-price="1200" data-rating="4.3" data-availability="weekday-evening weekend-morning" data-mode="online">
+          <article class="tutor-card card card-hover" data-tutor-card data-tutor-id="tutor-4" data-subject="mathematics english" data-district="colombo" data-grade="grade-1-5" data-price="1200" data-rating="4.3" data-availability="weekday-evening weekend-morning" data-mode="online">
             <div class="tutor-avatar-placeholder">IF</div>
             <div class="tutor-info">
               <div class="tutor-name-row">
@@ -394,6 +397,7 @@
                 <span>per hour</span>
               </div>
               <div class="tutor-card-actions">
+                <button type="button" class="btn btn-outline shortlist-btn" data-shortlist-btn aria-pressed="false">♡ Save</button>
                 <a href="tutor-profile.html" class="btn btn-outline">View Profile</a>
                 <a href="tutor-profile.html" class="btn btn-primary">Send Request</a>
               </div>
@@ -401,7 +405,7 @@
           </article>
 
           <!-- Tutor 5 -->
-          <article class="tutor-card card card-hover" data-tutor-card data-subject="mathematics" data-district="colombo" data-grade="al" data-price="2800" data-rating="4.8" data-availability="weekend-afternoon" data-mode="home-visit">
+          <article class="tutor-card card card-hover" data-tutor-card data-tutor-id="tutor-5" data-subject="mathematics" data-district="colombo" data-grade="al" data-price="2800" data-rating="4.8" data-availability="weekend-afternoon" data-mode="home-visit">
             <div class="tutor-avatar-placeholder">DW</div>
             <div class="tutor-info">
               <div class="tutor-name-row">
@@ -453,6 +457,7 @@
                 <span>per hour</span>
               </div>
               <div class="tutor-card-actions">
+                <button type="button" class="btn btn-outline shortlist-btn" data-shortlist-btn aria-pressed="false">♡ Save</button>
                 <a href="tutor-profile.html" class="btn btn-outline">View Profile</a>
                 <a href="tutor-profile.html" class="btn btn-primary">Send Request</a>
               </div>
@@ -482,6 +487,31 @@
 
     </div>
   </section>
+
+  <!-- Shortlist & Compare Floating Bar -->
+  <div id="shortlistBar" class="shortlist-bar" hidden aria-live="polite">
+    <div class="container shortlist-bar-inner">
+      <div class="shortlist-summary">
+        <strong id="shortlistCountText">0/3 saved</strong>
+        <div id="shortlistChips" class="shortlist-chips"></div>
+      </div>
+      <div class="shortlist-bar-actions">
+        <button type="button" id="openCompareBtn" class="btn btn-primary" disabled>Compare (0)</button>
+        <button type="button" id="clearShortlistBtn" class="btn btn-outline">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <dialog id="compareModal" class="compare-modal">
+    <div class="compare-modal-head">
+      <h3>Compare Shortlisted Tutors</h3>
+      <button type="button" id="closeCompareBtn" class="btn btn-outline" aria-label="Close comparison">✕</button>
+    </div>
+    <div class="compare-table-wrap">
+      <table id="compareTable" class="compare-table"></table>
+    </div>
+  </dialog>
   </main>
 
   <footer class="site-footer">
@@ -643,6 +673,151 @@
       broadenedDistricts = [];
       setTimeout(applyEmptyStateFilter, 0);
     });
+  </script>
+  <script type="module">
+    const STORAGE_KEY = 'tutorlink_shortlist_v1';
+    const MAX_SHORTLIST = 3;
+
+    const cards = [...document.querySelectorAll('[data-tutor-card]')];
+    const bar = document.getElementById('shortlistBar');
+    const countText = document.getElementById('shortlistCountText');
+    const chipsWrap = document.getElementById('shortlistChips');
+    const openCompareBtn = document.getElementById('openCompareBtn');
+    const clearBtn = document.getElementById('clearShortlistBtn');
+    const modal = document.getElementById('compareModal');
+    const closeModalBtn = document.getElementById('closeCompareBtn');
+    const compareTable = document.getElementById('compareTable');
+
+    function loadShortlist() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(raw) ? raw.slice(0, MAX_SHORTLIST) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveShortlist(ids) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ids.slice(0, MAX_SHORTLIST)));
+    }
+
+    function extractCardData(card, index) {
+      const id = card.dataset.tutorId || `tutor-${index + 1}`;
+      card.dataset.tutorId = id;
+
+      const name = card.querySelector('.tutor-name-row h3')?.textContent.trim() || 'Tutor';
+      const price = card.querySelector('.tutor-price strong')?.textContent.trim() || '-';
+      const rating = card.dataset.rating || '-';
+      const district = card.dataset.district || '-';
+      const details = card.querySelectorAll('.tutor-detail-item strong');
+      const qualification = details[1]?.textContent.trim() || '-';
+      const experience = details[2]?.textContent.trim() || '-';
+      const mediums = [...card.querySelectorAll('.medium-tags .badge')].map((b) => b.textContent.trim()).join(', ') || '-';
+      const mode = card.querySelector('.mode-tags .badge')?.textContent.trim() || '-';
+      const slot = card.querySelector('.slot-preview')?.textContent.trim() || '-';
+      const verified = [...card.querySelectorAll('.verification-badges .badge')].map((b) => b.textContent.trim()).join(', ') || 'Pending';
+
+      return { id, name, price, rating, district, experience, qualification, mediums, mode, slot, verified };
+    }
+
+    const tutorMap = new Map(cards.map((card, i) => {
+      const data = extractCardData(card, i);
+      return [data.id, data];
+    }));
+
+    let shortlist = loadShortlist().filter((id) => tutorMap.has(id));
+
+    function renderCompareTable(selectedTutors) {
+      const rows = [
+        ['Fee / hr', (t) => t.price],
+        ['Rating', (t) => `★ ${t.rating}`],
+        ['District', (t) => t.district],
+        ['Mediums', (t) => t.mediums],
+        ['Teaching Mode', (t) => t.mode],
+        ['Next Slot', (t) => t.slot],
+        ['Qualification', (t) => t.qualification],
+        ['Experience', (t) => t.experience],
+        ['Verification', (t) => t.verified]
+      ];
+
+      const headerCells = selectedTutors.map((t) => `<th>${t.name}</th>`).join('');
+      const bodyRows = rows.map(([label, getter]) => (
+        `<tr><th>${label}</th>${selectedTutors.map((t) => `<td>${getter(t)}</td>`).join('')}</tr>`
+      )).join('');
+
+      compareTable.innerHTML = `<thead><tr><th>Feature</th>${headerCells}</tr></thead><tbody>${bodyRows}</tbody>`;
+    }
+
+    function syncUI() {
+      saveShortlist(shortlist);
+
+      cards.forEach((card) => {
+        const id = card.dataset.tutorId;
+        const btn = card.querySelector('[data-shortlist-btn]');
+        if (!btn) return;
+        const saved = shortlist.includes(id);
+        btn.setAttribute('aria-pressed', String(saved));
+        btn.textContent = saved ? '♥ Saved' : '♡ Save';
+      });
+
+      if (!bar) return;
+      bar.hidden = shortlist.length === 0;
+      countText.textContent = `${shortlist.length}/${MAX_SHORTLIST} saved`;
+      openCompareBtn.disabled = shortlist.length < 2;
+      openCompareBtn.textContent = `Compare (${shortlist.length})`;
+
+      chipsWrap.replaceChildren();
+      shortlist.forEach((id) => {
+        const t = tutorMap.get(id);
+        if (!t) return;
+        const chip = document.createElement('span');
+        chip.className = 'shortlist-chip';
+        chip.innerHTML = `${t.name} <button type="button" aria-label="Remove ${t.name}">✕</button>`;
+        chip.querySelector('button').addEventListener('click', () => {
+          shortlist = shortlist.filter((item) => item !== id);
+          syncUI();
+        });
+        chipsWrap.appendChild(chip);
+      });
+    }
+
+    cards.forEach((card) => {
+      const btn = card.querySelector('[data-shortlist-btn]');
+      btn?.addEventListener('click', () => {
+        const id = card.dataset.tutorId;
+        if (shortlist.includes(id)) {
+          shortlist = shortlist.filter((item) => item !== id);
+          syncUI();
+          return;
+        }
+        if (shortlist.length >= MAX_SHORTLIST) {
+          alert(`You can compare up to ${MAX_SHORTLIST} tutors at a time.`);
+          return;
+        }
+        shortlist.push(id);
+        syncUI();
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      shortlist = [];
+      syncUI();
+    });
+
+    openCompareBtn?.addEventListener('click', () => {
+      const selected = shortlist.map((id) => tutorMap.get(id)).filter(Boolean);
+      if (selected.length < 2) return;
+      renderCompareTable(selected);
+      if (typeof modal?.showModal === 'function') {
+        modal.showModal();
+      } else {
+        modal?.setAttribute('open', '');
+      }
+    });
+
+    closeModalBtn?.addEventListener('click', () => modal?.close());
+
+    syncUI();
   </script>
 
 </body>

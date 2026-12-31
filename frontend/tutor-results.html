@@ -83,6 +83,7 @@
             <div class="filter-group">
               <span class="filter-group-title">Subject</span>
               <select name="subject" class="form-select" data-filter="subject">
+                <option value="">All subjects</option>
                 <option value="mathematics" selected>Mathematics</option>
                 <option value="science">Science</option>
                 <option value="english">English</option>
@@ -94,6 +95,7 @@
             <div class="filter-group">
               <span class="filter-group-title">Grade</span>
               <select name="grade" class="form-select" data-filter="grade">
+                <option value="">All grades</option>
                 <option value="grade-1-5">Grade 1 – 5</option>
                 <option value="grade-6-9" selected>Grade 6 – 9</option>
                 <option value="ol">G.C.E. O/L</option>
@@ -104,6 +106,7 @@
             <div class="filter-group">
               <span class="filter-group-title">District</span>
               <select name="district" class="form-select" data-filter="district">
+                <option value="">All districts</option>
                 <option value="colombo" selected>Colombo</option>
                 <option value="gampaha">Gampaha</option>
                 <option value="kalutara">Kalutara</option>
@@ -184,6 +187,11 @@
                 <span class="badge tag-mode tag-mode-hybrid" title="Home Visit & Online">🔄 Hybrid</span>
                 <span class="mode-area-note">Colombo 05, Nugegoda · up to 8 km</span>
               </div>
+              <p class="tutor-bio">Past paper drills, step-by-step concept clarity &amp; weak-student support.</p>
+              <p class="slot-preview slot-available" data-next-slot="Sat 9:00 AM" data-slots-left="2">
+                <span class="slot-dot" aria-hidden="true"></span>
+                Next: <strong>Sat 9:00 AM</strong> · <span class="slots-left">2 slots left</span>
+              </p>
               <div class="tutor-tags">
                 <span class="badge">Mathematics</span>
                 <span class="badge">Grade 6–9</span>
@@ -237,6 +245,11 @@
                 <span class="badge tag-mode tag-mode-home" title="Home Visit only">🏠 Home Visit</span>
                 <span class="mode-area-note">Maharagama, Kottawa · up to 6 km</span>
               </div>
+              <p class="tutor-bio">Term-test revision, structured worksheets &amp; confidence building.</p>
+              <p class="slot-preview slot-urgent" data-next-slot="Sun 10:30 AM" data-slots-left="1">
+                <span class="slot-dot" aria-hidden="true"></span>
+                Next: <strong>Sun 10:30 AM</strong> · <span class="slots-left">1 slot left</span>
+              </p>
               <div class="tutor-tags">
                 <span class="badge">Mathematics</span>
                 <span class="badge">Science</span>
@@ -293,6 +306,11 @@
                 <span class="badge tag-mode tag-mode-hybrid" title="Home Visit & Online">🔄 Hybrid</span>
                 <span class="mode-area-note">Dehiwala, Mount Lavinia · up to 10 km</span>
               </div>
+              <p class="tutor-bio">O/L distinction focus, timed past-paper mock tests &amp; exam tricks.</p>
+              <p class="slot-preview slot-available" data-next-slot="Wed 5:00 PM" data-slots-left="3">
+                <span class="slot-dot" aria-hidden="true"></span>
+                Next: <strong>Wed 5:00 PM</strong> · <span class="slots-left">3 slots left</span>
+              </p>
               <div class="tutor-tags">
                 <span class="badge">Mathematics</span>
                 <span class="badge">Grade 10–11 (O/L)</span>
@@ -345,6 +363,11 @@
                 <span class="badge tag-mode tag-mode-online" title="Online sessions">💻 Online</span>
                 <span class="mode-area-note">Islandwide live sessions</span>
               </div>
+              <p class="tutor-bio">Interactive primary numeracy, phonics &amp; gentle homework guidance.</p>
+              <p class="slot-preview slot-available" data-next-slot="Thu 4:30 PM" data-slots-left="2">
+                <span class="slot-dot" aria-hidden="true"></span>
+                Next: <strong>Thu 4:30 PM</strong> · <span class="slots-left">2 slots left</span>
+              </p>
               <div class="tutor-tags">
                 <span class="badge">Mathematics</span>
                 <span class="badge">English</span>
@@ -400,6 +423,11 @@
                 <span class="badge tag-mode tag-mode-home" title="Home Visit only">🏠 Home Visit</span>
                 <span class="mode-area-note">Colombo 07, Rajagiriya · up to 5 km</span>
               </div>
+              <p class="tutor-bio">A/L Combined Maths pure &amp; applied drills with island-rank focus.</p>
+              <p class="slot-preview slot-urgent" data-next-slot="Sat 2:00 PM" data-slots-left="1">
+                <span class="slot-dot" aria-hidden="true"></span>
+                Next: <strong>Sat 2:00 PM</strong> · <span class="slots-left">1 slot left</span>
+              </p>
               <div class="tutor-tags">
                 <span class="badge">Combined Mathematics</span>
                 <span class="badge">Grade 12–13 (A/L)</span>
@@ -430,6 +458,15 @@
               </div>
             </div>
           </article>
+
+          <!-- Empty State & Broaden Action -->
+          <div id="emptyResultsState" class="empty-state card" hidden aria-live="polite">
+            <p class="empty-state-title">No tutors match your current filters</p>
+            <p id="emptyStateHint" class="empty-state-text">
+              Try removing one filter or expanding your search to nearby districts.
+            </p>
+            <div id="emptyStateActions" class="empty-state-actions"></div>
+          </div>
 
         </div>
       </div>
@@ -463,6 +500,150 @@
   </footer>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module">
+    const form = document.querySelector('[data-results-filters]');
+    const cards = [...document.querySelectorAll('[data-tutor-card]')];
+    const emptyBox = document.getElementById('emptyResultsState');
+    const actionsWrap = document.getElementById('emptyStateActions');
+    const countEl = document.querySelector('[data-results-count]');
+
+    const NEARBY_DISTRICTS = {
+      colombo: ['gampaha', 'kalutara'],
+      gampaha: ['colombo', 'kalutara'],
+      kalutara: ['colombo', 'gampaha'],
+      kandy: ['gampaha'],
+      galle: ['kalutara']
+    };
+
+    let broadenedDistricts = [];
+
+    function getActiveFilters() {
+      if (!form) return { active: [], subject: '', grade: '', district: '', feeMax: 3000, ratingMin: 0, avail: [] };
+      const active = [];
+      const subject = form.elements.subject?.value || '';
+      const grade = form.elements.grade?.value || '';
+      const district = form.elements.district?.value || '';
+      const feeMax = Number(form.elements.fee_max?.value || 3000);
+      const ratingMin = Number(form.querySelector('input[name="rating"]:checked')?.value || 0);
+      const avail = [...form.querySelectorAll('input[name="availability"]:checked')].map((i) => i.value);
+
+      if (subject) active.push({ key: 'subject', label: `Subject (${subject})` });
+      if (grade) active.push({ key: 'grade', label: `Grade (${grade})` });
+      if (district) active.push({ key: 'district', label: `District (${district})` });
+      if (feeMax < 3000) active.push({ key: 'fee', label: `Fee ≤ Rs. ${feeMax}` });
+      if (ratingMin > 0) active.push({ key: 'rating', label: `Rating ${ratingMin}+` });
+      if (avail.length) active.push({ key: 'availability', label: 'Availability' });
+
+      return { active, subject, grade, district, feeMax, ratingMin, avail };
+    }
+
+    function clearOneFilter(key) {
+      if (!form) return;
+      if (key === 'subject') form.elements.subject.value = '';
+      if (key === 'grade') form.elements.grade.value = '';
+      if (key === 'district') {
+        form.elements.district.value = '';
+        broadenedDistricts = [];
+      }
+      if (key === 'fee') {
+        form.elements.fee_max.value = '3000';
+        const out = form.querySelector('[data-fee-output]');
+        if (out) out.textContent = 'Rs. 3,000';
+      }
+      if (key === 'rating') {
+        const anyRadio = form.querySelector('#f-rating-any');
+        if (anyRadio) anyRadio.checked = true;
+      }
+      if (key === 'availability') {
+        form.querySelectorAll('input[name="availability"]:checked').forEach((i) => { i.checked = false; });
+      }
+      applyEmptyStateFilter();
+    }
+
+    function applyEmptyStateFilter() {
+      const state = getActiveFilters();
+      const allowedDistricts = state.district ? [state.district, ...broadenedDistricts] : [];
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cSub = (card.dataset.subject || '').toLowerCase();
+        const cGrade = (card.dataset.grade || '').toLowerCase();
+        const cDist = (card.dataset.district || '').toLowerCase();
+        const cPrice = Number(card.dataset.price || 0);
+        const cRating = Number(card.dataset.rating || 0);
+        const cAvail = (card.dataset.availability || '').toLowerCase();
+
+        const okSub = !state.subject || cSub.includes(state.subject.toLowerCase());
+        const okGrade = !state.grade || cGrade.includes(state.grade.toLowerCase());
+        const okDist = allowedDistricts.length === 0 || allowedDistricts.includes(cDist);
+        const okFee = cPrice <= state.feeMax;
+        const okRating = cRating >= state.ratingMin;
+        const okAvail = state.avail.length === 0 || state.avail.some((a) => cAvail.includes(a));
+
+        const show = okSub && okGrade && okDist && okFee && okRating && okAvail;
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      if (countEl) countEl.textContent = String(visibleCount);
+
+      if (!emptyBox || !actionsWrap) return;
+      if (visibleCount > 0) {
+        emptyBox.hidden = true;
+        return;
+      }
+
+      emptyBox.hidden = false;
+      actionsWrap.replaceChildren();
+
+      const firstFilter = state.active[0];
+      if (firstFilter) {
+        const clearOneBtn = document.createElement('button');
+        clearOneBtn.type = 'button';
+        clearOneBtn.className = 'btn btn-primary';
+        clearOneBtn.textContent = `Clear ${firstFilter.label}`;
+        clearOneBtn.addEventListener('click', () => clearOneFilter(firstFilter.key));
+        actionsWrap.appendChild(clearOneBtn);
+      }
+
+      const nearby = NEARBY_DISTRICTS[(state.district || '').toLowerCase()] || [];
+      if (state.district && nearby.length && broadenedDistricts.length === 0) {
+        const nearbyBtn = document.createElement('button');
+        nearbyBtn.type = 'button';
+        nearbyBtn.className = 'btn btn-outline';
+        nearbyBtn.textContent = `Show nearby districts (${nearby.join(', ')})`;
+        nearbyBtn.addEventListener('click', () => {
+          broadenedDistricts = nearby;
+          applyEmptyStateFilter();
+        });
+        actionsWrap.appendChild(nearbyBtn);
+      }
+
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'btn btn-outline';
+      resetBtn.textContent = 'Reset all filters';
+      resetBtn.addEventListener('click', () => {
+        form?.reset();
+        broadenedDistricts = [];
+        applyEmptyStateFilter();
+      });
+      actionsWrap.appendChild(resetBtn);
+    }
+
+    form?.addEventListener('input', () => {
+      broadenedDistricts = [];
+      applyEmptyStateFilter();
+    });
+    form?.addEventListener('change', () => {
+      broadenedDistricts = [];
+      applyEmptyStateFilter();
+    });
+    form?.addEventListener('reset', () => {
+      broadenedDistricts = [];
+      setTimeout(applyEmptyStateFilter, 0);
+    });
+  </script>
 
 </body>
 </html>

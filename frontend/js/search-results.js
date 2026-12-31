@@ -26,6 +26,46 @@ const safe = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => (
 // subjects array ekak hari, "Maths, Science" wage text ekak hari ekama widiyata ganna
 const toText = (value) => (Array.isArray(value) ? value.join(', ') : (typeof value === 'string' ? value : ''));
 
+// Medium / Language list normalize karanna (Sinhala, English, Tamil)
+function resolveMediums(u) {
+  const raw = u.mediums ?? u.languages ?? u.medium ?? '';
+  const items = Array.isArray(raw)
+    ? raw
+    : String(raw).split(/[,/|]+/);
+
+  const allowed = new Map([
+    ['sinhala', 'Sinhala'],
+    ['english', 'English'],
+    ['tamil', 'Tamil']
+  ]);
+
+  const normalized = [];
+  for (const item of items) {
+    const cleaned = String(item || '').trim();
+    if (!cleaned) continue;
+    const label = allowed.get(cleaned.toLowerCase()) || cleaned;
+    if (!normalized.includes(label)) normalized.push(label);
+  }
+  return normalized;
+}
+
+// Medium / Language tags HTML render karanna
+function renderMediumTags(mediums = []) {
+  if (!Array.isArray(mediums) || mediums.length === 0) return '';
+  const chips = mediums.map((m) => {
+    const key = m.toLowerCase();
+    const variant = key === 'sinhala'
+      ? 'tag-medium-sinhala'
+      : key === 'english'
+        ? 'tag-medium-english'
+        : key === 'tamil'
+          ? 'tag-medium-tamil'
+          : '';
+    return `<span class="badge tag-medium ${variant}" title="${safe(m)} medium">🌐 ${safe(m)}</span>`;
+  });
+  return `<div class="medium-tags">${chips.join('')}</div>`;
+}
+
 // Firestore data walin tutor Online da Offline da kiyala ganna
 function resolveOnlineStatus(u, daysText) {
   if (typeof u.isOnline === 'boolean') return u.isOnline;
@@ -36,6 +76,37 @@ function resolveOnlineStatus(u, daysText) {
     if (s === 'offline' || s === 'inactive') return false;
   }
   return daysText.includes('online');
+}
+
+// Firestore wala thiyena verification fields normalize karanna
+function resolveVerification(u) {
+  const v = u.verification && typeof u.verification === 'object' ? u.verification : {};
+  const idVerified = Boolean(
+    v.idVerified ?? v.nicVerified ?? u.idVerified ?? u.nicVerified ?? u.id_verified ?? u.isVerified
+  );
+  const degreeVerified = Boolean(
+    v.degreeVerified ?? u.degreeVerified ?? u.degree_verified
+  );
+  const backgroundChecked = Boolean(
+    v.backgroundChecked ?? u.backgroundChecked ?? u.background_checked
+  );
+
+  return { idVerified, degreeVerified, backgroundChecked };
+}
+
+// Trust & Verification badges HTML render karanna
+function renderVerificationBadges(v = {}) {
+  const badges = [];
+  if (v.idVerified) {
+    badges.push('<span class="badge badge-id" title="NIC / ID Verified">✓ NIC / ID Verified</span>');
+  }
+  if (v.degreeVerified) {
+    badges.push('<span class="badge badge-degree" title="Degree Verified">✓ Degree Verified</span>');
+  }
+  if (v.backgroundChecked) {
+    badges.push('<span class="badge badge-bg" title="Background Checked">✓ Background Checked</span>');
+  }
+  return badges.length ? `<div class="verification-badges">${badges.join('')}</div>` : '';
 }
 
 function buildCard(t) {
@@ -51,17 +122,25 @@ function buildCard(t) {
   const profileUrl = `tutor-profile.html?tutorId=${encodeURIComponent(t.id)}`;
   const statusLabel = t.isOnline ? 'Online' : 'Offline';
   const statusClass = t.isOnline ? 'is-online' : 'is-offline';
+  const verificationHtml = renderVerificationBadges(t.verification);
+  const mediumsHtml = renderMediumTags(t.mediums);
 
   card.innerHTML = `
     <div class="tutor-card-top">
       ${avatar}
       <span class="rating">${safe(ratingText)}</span>
     </div>
-    <h3>${safe(t.name)}</h3>
-    <p class="tutor-subject">${safe(t.subjects || 'Subjects not specified')}</p>
-    <div class="tutor-meta">
-      <span>📍 ${safe(t.district || 'Islandwide')}</span>
-      <span>🎓 ${safe(t.grade || 'All Grades')}</span>
+    <div class="tutor-card-body">
+      <div class="tutor-name-row">
+        <h3>${safe(t.name)}</h3>
+      </div>
+      ${verificationHtml}
+      ${mediumsHtml}
+      <p class="tutor-subject">${safe(t.subjects || 'Subjects not specified')}</p>
+      <div class="tutor-meta">
+        <span>📍 ${safe(t.district || 'Islandwide')}</span>
+        <span>🎓 ${safe(t.grade || 'All Grades')}</span>
+      </div>
     </div>
     <div class="tutor-footer">
       <strong class="price">${safe(priceText)}<span>${t.rate > 0 ? '/hr' : ''}</span></strong>
@@ -112,7 +191,8 @@ function render() {
   const availability = [...filterForm.querySelectorAll('input[name="availability"]:checked')].map((box) => box.value);
 
   const list = tutors.filter((t) => {
-    const okQuery = !query || `${t.name} ${t.subjects}`.toLowerCase().includes(query);
+    const mediumSearch = t.mediums.join(' ').toLowerCase();
+    const okQuery = !query || `${t.name} ${t.subjects} ${mediumSearch}`.toLowerCase().includes(query);
     const okSubject = !subject || t.subjects.toLowerCase().includes(subject);
     const okGrade = !grade || t.grade.toLowerCase().includes(grade);
     const okDistrict = !district || t.district.toLowerCase() === district;
@@ -150,6 +230,7 @@ async function loadTutors() {
           name: u.name || u.fullName || 'Tutor name not provided',
           photoURL: u.photoURL || '',
           subjects: toText(u.subjectsArray || u.subjects),
+          mediums: resolveMediums(u),
           district: typeof u.district === 'string' ? u.district : '',
           grade: toText(u.gradeLevels),
           rate: Number(u.hourlyRate) || 0,
@@ -157,7 +238,8 @@ async function loadTutors() {
           reviewCount: Number(u.reviewCount) || 0,
           experience: Number(u.experience) || 0,
           days: daysText,
-          isOnline: resolveOnlineStatus(u, daysText)
+          isOnline: resolveOnlineStatus(u, daysText),
+          verification: resolveVerification(u)
         };
         tutor.card = buildCard(tutor);
         return tutor;

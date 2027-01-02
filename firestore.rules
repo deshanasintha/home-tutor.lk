@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isRole(role) {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().role == role;
+    }
+
+    function isParentOrStudent() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().role in ['parent', 'student'];
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn()
+        || (resource.data.role == 'tutor'
+          && resource.data.status in ['approved', 'verified']);
+      allow create: if signedIn() && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role in ['parent', 'tutor', 'student'];
+      allow update: if isRole('admin') || (signedIn() && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role);
+      allow delete: if isRole('admin');
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if isParentOrStudent()
+        && request.resource.data.parentId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if signedIn() && (
+        resource.data.parentId == request.auth.uid
+        || resource.data.tutorId == request.auth.uid
+        || isRole('admin')
+      );
+      allow update: if isRole('admin')
+        || (signedIn() && resource.data.tutorId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if isRole('admin');
+    }
+
+    match /availability/{slotId} {
+      allow read: if signedIn();
+      allow create: if isRole('tutor') && request.resource.data.tutorId == request.auth.uid;
+      allow update, delete: if isRole('tutor') && resource.data.tutorId == request.auth.uid;
+    }
+
+    match /chats/{chatId} {
+      allow read, create: if signedIn()
+        && (request.auth.uid == request.resource.data.parentId
+          || request.auth.uid == request.resource.data.tutorId);
+      allow update, delete: if signedIn()
+        && (request.auth.uid == resource.data.parentId
+          || request.auth.uid == resource.data.tutorId);
+    }
+
+    match /messages/{messageId} {
+      allow read: if signedIn()
+        && exists(/databases/$(database)/documents/chats/$(resource.data.chatId))
+        && (request.auth.uid == get(/databases/$(database)/documents/chats/$(resource.data.chatId)).data.parentId
+          || request.auth.uid == get(/databases/$(database)/documents/chats/$(resource.data.chatId)).data.tutorId);
+      allow create: if signedIn()
+        && request.resource.data.senderId == request.auth.uid
+        && exists(/databases/$(database)/documents/chats/$(request.resource.data.chatId));
+      allow update, delete: if signedIn() && resource.data.senderId == request.auth.uid;
+    }
+  }
+}

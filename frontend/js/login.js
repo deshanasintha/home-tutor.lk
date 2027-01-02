@@ -1,38 +1,16 @@
-console.log("LOGIN JS LOADED");
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
-// =====================================================
-// FIREBASE CONFIG
-// =====================================================
-
-const firebaseConfig = {
-    apiKey: "AIzaSyDMe-oEgfgy0c2O6o6IXar6vF-hTawjssI",
-    authDomain: "home-tutor-8924e.firebaseapp.com",
-    projectId: "home-tutor-8924e",
-    storageBucket: "home-tutor-8924e.firebasestorage.app",
-    messagingSenderId: "83540447256",
-    appId: "1:83540447256:web:a112a3b9b606ff0c86b36d",
-    measurementId: "G-ND6T0HX49C"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+import { auth, db } from "./firebase-config.js";
 
 import {
     signInWithEmailAndPassword,
     GoogleAuthProvider,
-    signInWithPopup
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    signInWithPopup,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 
 import {
     doc,
     getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 
 // =====================================================
@@ -112,6 +90,16 @@ if (form) {
 
 
             const user = userCredential.user;
+
+            if (!user.emailVerified) {
+                await showMessage({
+                    icon: 'warning',
+                    title: 'Email verification required',
+                    text: 'Please verify your email address before logging in.'
+                });
+                await signOut(auth);
+                return;
+            }
 
 
             // Get user profile from Firestore
@@ -250,9 +238,6 @@ if (googleLoginBtn) {
         'click',
         async () => {
 
-            console.log("GOOGLE BUTTON CLICKED");
-
-
             try {
 
                 // Disable Google button
@@ -260,9 +245,6 @@ if (googleLoginBtn) {
 
                 googleLoginBtn.innerText =
                     "Signing in with Google...";
-
-
-                console.log("Creating Google Provider...");
 
 
                 // Create Google provider
@@ -276,9 +258,6 @@ if (googleLoginBtn) {
                 });
 
 
-                console.log("BEFORE POPUP");
-
-
                 // Open Google login popup
                 const result =
                     await signInWithPopup(
@@ -287,17 +266,8 @@ if (googleLoginBtn) {
                     );
 
 
-                console.log("AFTER POPUP");
-
-
                 // Get Google user
                 const user = result.user;
-
-
-                console.log(
-                    "Google User:",
-                    user
-                );
 
 
                 // Get TutorLink profile

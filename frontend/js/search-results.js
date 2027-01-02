@@ -148,7 +148,6 @@ function buildCard(t) {
         <a href="${safe(profileUrl)}" class="btn btn-outline view-profile-btn">View Profile</a>
         <button type="button" class="btn btn-primary book-tutor-btn">Book Now</button>
         <button type="button" class="btn btn-outline chat-tutor-btn">Chat with Tutor</button>
-        <button type="button" class="btn status-toggle-btn ${statusClass}" aria-pressed="${t.isOnline}">${statusLabel}</button>
       </div>
     </div>
   `;
@@ -158,16 +157,6 @@ function buildCard(t) {
   });
   card.querySelector('.chat-tutor-btn').addEventListener('click', () => {
     window.handleChatTutor(t.id);
-  });
-
-  const statusBtn = card.querySelector('.status-toggle-btn');
-  statusBtn.addEventListener('click', () => {
-    t.isOnline = !t.isOnline;
-    const nextLabel = t.isOnline ? 'Online' : 'Offline';
-    statusBtn.textContent = nextLabel;
-    statusBtn.setAttribute('aria-pressed', String(t.isOnline));
-    statusBtn.classList.toggle('is-online', t.isOnline);
-    statusBtn.classList.toggle('is-offline', !t.isOnline);
   });
 
   return card;
@@ -222,7 +211,8 @@ async function loadTutors() {
 
     tutors = snapshot.docs
       .map((d) => ({ id: d.id, ...d.data() }))
-      .filter((u) => u.role === 'tutor')
+      .filter((u) => u.role === 'tutor'
+        && ['approved', 'verified'].includes(String(u.status || '').toLowerCase()))
       .map((u) => {
         const daysText = toText(u.days).toLowerCase();
         const tutor = {
@@ -268,7 +258,7 @@ window.handleBookTutor = (tutorId, tutorName, subject) => {
     return;
   }
   const details = new URLSearchParams({ tutorId, tutorName, subject });
-  window.location.href = `booking.html?${details.toString()}`;
+  window.location.href = `booking-request.html?${details.toString()}`;
 };
 
 // Chat with Tutor

@@ -279,7 +279,8 @@ async function loadTopTutors() {
 
     const tutors = snapshot.docs
       .map((d) => ({ id: d.id, ...d.data() }))
-      .filter((u) => u.role === 'tutor')
+      .filter((u) => u.role === 'tutor'
+        && ['approved', 'verified'].includes(String(u.status || '').toLowerCase()))
       .sort((a, b) =>
         (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
         (Number(b.reviewCount) || 0) - (Number(a.reviewCount) || 0)

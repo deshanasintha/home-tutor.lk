@@ -1,6 +1,6 @@
 import { auth, db } from './firebase-config.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import { collection, doc, onSnapshot } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import { collection, doc, onSnapshot, updateDoc } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 const byId = (id) => document.getElementById(id);
 const statusElement = byId('dashboardStatus');
@@ -62,6 +62,26 @@ const matchesFilter = (record, query, status) => {
     || (normalizedStatus === 'confirmed' && recordStatus === 'accepted')
     || (normalizedStatus === 'declined' && recordStatus === 'rejected');
   return matchesQuery && matchesStatus;
+};
+
+const updateTutorStatus = async (tutorId, status) => {
+  try {
+    await updateDoc(doc(db, 'users', tutorId), { status });
+    setStatus(`Tutor status changed to ${status}.`);
+  } catch (error) {
+    console.error('Unable to update tutor status:', error);
+    setStatus('Unable to update the tutor status. Please try again.', true);
+  }
+};
+
+const updateBookingStatus = async (bookingId, status) => {
+  try {
+    await updateDoc(doc(db, 'bookings', bookingId), { status });
+    setStatus(`Booking status changed to ${status}.`);
+  } catch (error) {
+    console.error('Unable to update booking status:', error);
+    setStatus('Unable to update the booking status. Please try again.', true);
+  }
 };
 
 const renderParents = () => {
@@ -127,6 +147,22 @@ const renderTutors = () => {
     } else {
       actionCell.textContent = '—';
     }
+    if (!['approved', 'verified'].includes(statusOf(user))) {
+      const approveButton = document.createElement('button');
+      approveButton.type = 'button';
+      approveButton.className = 'btn btn-primary btn-sm';
+      approveButton.textContent = 'Approve';
+      approveButton.addEventListener('click', () => updateTutorStatus(user.id, 'approved'));
+      actionCell.appendChild(approveButton);
+    }
+    if (statusOf(user) !== 'rejected') {
+      const rejectButton = document.createElement('button');
+      rejectButton.type = 'button';
+      rejectButton.className = 'btn btn-outline btn-sm';
+      rejectButton.textContent = 'Reject';
+      rejectButton.addEventListener('click', () => updateTutorStatus(user.id, 'rejected'));
+      actionCell.appendChild(rejectButton);
+    }
     row.appendChild(actionCell);
     tbody.appendChild(row);
   });
@@ -171,6 +207,20 @@ const renderVerification = () => {
       link.textContent = 'View submitted certificate';
       card.appendChild(link);
     }
+    const actions = document.createElement('div');
+    actions.className = 'tutor-actions';
+    const approveButton = document.createElement('button');
+    approveButton.type = 'button';
+    approveButton.className = 'btn btn-primary';
+    approveButton.textContent = 'Approve tutor';
+    approveButton.addEventListener('click', () => updateTutorStatus(tutor.id, 'approved'));
+    const rejectButton = document.createElement('button');
+    rejectButton.type = 'button';
+    rejectButton.className = 'btn btn-outline';
+    rejectButton.textContent = 'Reject tutor';
+    rejectButton.addEventListener('click', () => updateTutorStatus(tutor.id, 'rejected'));
+    actions.append(approveButton, rejectButton);
+    card.appendChild(actions);
     container.appendChild(card);
   });
 };
@@ -184,7 +234,7 @@ const renderBookings = () => {
   tbody.replaceChildren();
 
   if (!filtered.length) {
-    setTableMessage(tbody, 6, bookings.length
+    setTableMessage(tbody, 7, bookings.length
       ? 'No booking requests match these filters.'
       : 'No booking requests found.');
     return;
@@ -198,6 +248,24 @@ const renderBookings = () => {
     cell(row, booking.subject);
     cell(row, booking.preferredDate);
     cell(row, booking.status);
+    const actionCell = document.createElement('td');
+    if (!['accepted', 'confirmed'].includes(statusOf(booking))) {
+      const acceptButton = document.createElement('button');
+      acceptButton.type = 'button';
+      acceptButton.className = 'btn btn-primary btn-sm';
+      acceptButton.textContent = 'Accept';
+      acceptButton.addEventListener('click', () => updateBookingStatus(booking.id, 'accepted'));
+      actionCell.appendChild(acceptButton);
+    }
+    if (!['rejected', 'declined'].includes(statusOf(booking))) {
+      const rejectButton = document.createElement('button');
+      rejectButton.type = 'button';
+      rejectButton.className = 'btn btn-outline btn-sm';
+      rejectButton.textContent = 'Reject';
+      rejectButton.addEventListener('click', () => updateBookingStatus(booking.id, 'rejected'));
+      actionCell.appendChild(rejectButton);
+    }
+    row.appendChild(actionCell);
     tbody.appendChild(row);
   });
 };

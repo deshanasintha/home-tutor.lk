@@ -1,5 +1,5 @@
 const express = require("express");
-const { auth, db } = require("../config/firebase");
+const { initializeFirebase } = require("../config/firebase");
 
 const router = express.Router();
 const bookingFields = [
@@ -21,12 +21,44 @@ router.post("/bookings", async (req, res) => {
         return res.status(401).json({ success: false, error: "Authentication required." });
     }
 
+    let auth;
+    let db;
     let decodedToken;
     try {
+        ({ auth, db } = initializeFirebase());
         decodedToken = await auth.verifyIdToken(tokenMatch[1]);
     } catch (error) {
+        if (error.message?.startsWith("Missing Firebase environment variables")) {
+            return res.status(503).json({
+                success: false,
+                error: "Booking service is temporarily unavailable.",
+            });
+        }
         console.warn("Booking request rejected due to invalid Firebase ID token.");
         return res.status(401).json({ success: false, error: "Invalid or expired authentication token." });
+    }
+
+    try {
+        const profileSnapshot = await db.collection("users").doc(decodedToken.uid).get();
+        if (!profileSnapshot.exists) {
+            return res.status(403).json({ success: false, error: "User profile was not found." });
+        }
+        if (!["parent", "student"].includes(profileSnapshot.data().role)) {
+            return res.status(403).json({ success: false, error: "Only parent and student accounts can request bookings." });
+        }
+    } catch (error) {
+        console.error("Failed to verify booking requester:", error);
+        return res.status(503).json({ success: false, error: "Unable to verify account permissions." });
+    }
+
+    try {
+        const tutorSnapshot = await db.collection("users").doc(req.body?.tutorId).get();
+        if (!tutorSnapshot.exists || tutorSnapshot.data().role !== "tutor") {
+            return res.status(400).json({ success: false, error: "The selected tutor profile could not be found." });
+        }
+    } catch (error) {
+        console.error("Failed to verify tutor:", error);
+        return res.status(503).json({ success: false, error: "Unable to verify the selected tutor." });
     }
 
     const {
@@ -48,15 +80,15 @@ router.post("/bookings", async (req, res) => {
 
     const booking = {
         parentId: decodedToken.uid,
-        parentName,
-        tutorId,
-        tutorName,
-        subject,
-        grade,
-        preferredDate,
-        preferredTime,
-        location,
-        message,
+        parentName: parentName?.trim(),
+        tutorId: tutorId?.trim(),
+        tutorName: tutorName?.trim(),
+        subject: subject?.trim(),
+        grade: grade?.trim(),
+        preferredDate: preferredDate?.trim(),
+        preferredTime: preferredTime?.trim(),
+        location: location?.trim(),
+        message: typeof message === "string" ? message.trim() : message,
     };
 
     const missingFields = bookingFields.filter(

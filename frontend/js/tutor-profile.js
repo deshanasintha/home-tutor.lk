@@ -28,7 +28,9 @@ async function loadProfile() {
 
   try {
     const snapshot = await getDoc(doc(db, "users", tutorId));
-    if (!snapshot.exists() || snapshot.data().role !== "tutor") {
+    if (!snapshot.exists()
+      || snapshot.data().role !== "tutor"
+      || !['approved', 'verified'].includes(String(snapshot.data().status || '').toLowerCase())) {
       byId("profileName").textContent = "Tutor not found";
       showStatus("This tutor profile could not be found.", true);
       return;

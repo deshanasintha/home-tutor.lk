@@ -47,33 +47,33 @@
           <p>Register to find qualified, verified home tutors for your child across Sri Lanka.</p>
         </div>
 
-        <form class="card auth-card" id="parentRegisterForm" action="javascript:void(0);">
+        <form class="card auth-card" id="parentRegisterForm">
 
           <!-- Personal Details -->
           <p class="form-section-title">Personal Details</p>
           <div class="form-grid">
             <div class="form-group full-width">
-              <label for="parentName">Full Name</label>
+              <label for="parentName">Full Name *</label>
               <input type="text" id="parentName" name="fullName" placeholder="e.g. Nimali Perera" required>
             </div>
 
             <div class="form-group">
-              <label for="parentEmail">Email Address</label>
+              <label for="parentEmail">Email Address *</label>
               <input type="email" id="parentEmail" name="email" placeholder="you@example.com" required>
             </div>
 
             <div class="form-group">
-              <label for="parentPhone">Phone Number</label>
+              <label for="parentPhone">Phone Number *</label>
               <input type="tel" id="parentPhone" name="phone" placeholder="07X XXX XXXX" required>
             </div>
 
             <div class="form-group">
-              <label for="parentPassword">Password</label>
+              <label for="parentPassword">Password *</label>
               <input type="password" id="parentPassword" name="password" placeholder="Create a password" required>
             </div>
 
             <div class="form-group">
-              <label for="confirmPassword">Confirm Password</label>
+              <label for="confirmPassword">Confirm Password *</label>
               <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
             </div>
           </div>
@@ -82,7 +82,7 @@
           <p class="form-section-title">Location</p>
           <div class="form-grid">
             <div class="form-group">
-              <label for="district">District</label>
+              <label for="district">District *</label>
               <select id="district" name="district" required>
                 <option value="">Select District</option>
                 <option>Colombo</option>
@@ -105,8 +105,8 @@
             </div>
 
             <div class="form-group">
-              <label for="city">City / Area</label>
-              <input type="text" id="city" name="city" placeholder="e.g. Panadura" required>
+              <label for="city">City / Area (Optional)</label>
+              <input type="text" id="city" name="city" placeholder="e.g. Panadura">
             </div>
           </div>
 
@@ -114,8 +114,8 @@
           <p class="form-section-title">Tutoring Requirements</p>
           <div class="form-grid">
             <div class="form-group">
-              <label for="grade">Child's Grade</label>
-              <select id="grade" name="grade" required>
+              <label for="grade">Child's Grade (Optional)</label>
+              <select id="grade" name="grade">
                 <option value="">Select Grade</option>
                 <option>Grade 1 - 5</option>
                 <option>Grade 6 - 9</option>
@@ -127,8 +127,8 @@
             </div>
 
             <div class="form-group">
-              <label for="mode">Preferred Learning Mode</label>
-              <select id="mode" name="mode" required>
+              <label for="mode">Preferred Learning Mode (Optional)</label>
+              <select id="mode" name="mode">
                 <option value="">Select Mode</option>
                 <option>Home Visit</option>
                 <option>Online</option>
@@ -138,7 +138,7 @@
             </div>
 
             <div class="form-group full-width">
-              <label for="subjects">Preferred Subjects</label>
+              <label for="subjects">Preferred Subjects (Optional)</label>
               <input type="text" id="subjects" name="subjects" placeholder="e.g. Mathematics, Science, English">
               <span class="form-hint">Separate multiple subjects with a comma.</span>
             </div>

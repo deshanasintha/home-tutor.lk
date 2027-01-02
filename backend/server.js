@@ -25,6 +25,10 @@ app.use(
 );
 app.use(express.json());
 app.use("/api", bookingRoutes);
+app.use(express.static(path.resolve(__dirname, "../frontend")));
+app.get("/api/health", (req, res) => {
+    res.json({ success: true, status: "ok" });
+});
 
 app.use((error, req, res, next) => {
     if (res.headersSent) {
@@ -40,6 +44,10 @@ app.use((error, req, res, next) => {
 });
 
 const port = Number(process.env.PORT) || 5000;
-app.listen(port, () => {
-    console.log(`Backend API listening on port ${port}`);
-});
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`TutorLink server listening on http://localhost:${port}`);
+    });
+}
+
+module.exports = app;

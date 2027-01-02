@@ -39,3 +39,7 @@
 * The wrong image had been uploaded for the background instead of the required image.
 * Therefore, the code had to be edited again to add the correct background image.
 * This caused additional time to be spent checking and updating the image-related code.
+
+8. chat.html file
+
+*html , css , js files are all in one

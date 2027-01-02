@@ -9,6 +9,7 @@
   --theme-primary: #0f5c5b;
   --theme-primary-dark: #0a3f3e;
   --theme-accent: #e2a93b;
+  --theme-nav-active: #1d4ed8;
   --theme-shadow: 0 18px 45px rgba(20, 43, 53, .12);
   --theme-ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -21,6 +22,7 @@ html[data-theme="dark"] {
   --theme-ink: #f4f7fb;
   --theme-muted: #a3a3a3;
   --theme-line: rgba(255, 255, 255, .14);
+  --theme-nav-active: #60a5fa;
   --theme-shadow: 0 18px 45px rgba(0, 0, 0, .65);
 }
 
@@ -62,6 +64,48 @@ html[data-theme="dark"] body::before {
 
 .nav-toggle-label span { background: var(--theme-ink); }
 .nav-links a, .brand, .nav-actions { color: var(--theme-ink); }
+
+/* Navbar links visibility (Light & Dark) */
+.site-header .nav-links a,
+.navbar .nav-links a,
+.site-header nav a,
+.navbar nav a {
+  color: var(--theme-ink);
+  transition: color .2s ease, opacity .2s ease;
+}
+
+.site-header .nav-links a:hover,
+.navbar .nav-links a:hover,
+.site-header nav a:hover,
+.navbar nav a:hover {
+  opacity: 1;
+}
+
+html[data-theme="dark"] .site-header .nav-links a,
+html[data-theme="dark"] .navbar .nav-links a,
+html[data-theme="dark"] .site-header nav a,
+html[data-theme="dark"] .navbar nav a,
+html[data-theme="dark"] .nav-actions a {
+  color: #e4e4e7 !important;
+}
+
+html[data-theme="dark"] .site-header .nav-links a:hover,
+html[data-theme="dark"] .navbar .nav-links a:hover,
+html[data-theme="dark"] .site-header nav a:hover,
+html[data-theme="dark"] .navbar nav a:hover,
+html[data-theme="dark"] .nav-actions a:hover {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .site-header .nav-links a.active,
+html[data-theme="dark"] .navbar .nav-links a.active,
+html[data-theme="dark"] .site-header nav a.active,
+html[data-theme="dark"] .navbar nav a.active,
+html[data-theme="dark"] .site-header a[aria-current="page"],
+html[data-theme="dark"] .navbar a[aria-current="page"] {
+  color: var(--theme-nav-active) !important;
+  font-weight: 600;
+}
 
 .theme-toggle {
   min-width: 42px;
@@ -154,8 +198,8 @@ html[data-theme="dark"] .toast { background: #111111; color: #f4f7fb; }
 /* 1. Header එකේ ඇති Logo text පැහැදිලිව පෙන්වීමට */
 html[data-theme="dark"] .logo,
 html[data-theme="dark"] .logo span,
-html[data-theme="dark"] .navbar a {
-  color: var(--theme-ink) !important;
+html[data-theme="dark"] .navbar a:not(.btn) {
+  color: #e4e4e7 !important;
 }
 
 /* 2. Card Headings සුදු/light පාට කිරීමට */
@@ -163,6 +207,16 @@ html[data-theme="dark"] .booking-form-card h2,
 html[data-theme="dark"] .card h2,
 html[data-theme="dark"] .card h3 {
   color: #ffffff !important;
+}
+
+/* 3. Search / Hero banner dark mode sync */
+html[data-theme="dark"] .search-hero,
+html[data-theme="dark"] .page-hero,
+html[data-theme="dark"] .hero-section,
+html[data-theme="dark"] .search-banner {
+  background: #09090b !important;
+  color: var(--theme-ink) !important;
+  border-bottom: 1px solid var(--theme-line);
 }
 
 /* =====================================================
@@ -234,7 +288,8 @@ html[data-theme="dark"] textarea::placeholder {
   opacity: 1 !important;
 }
 
-html[data-theme="dark"] select option {
+html[data-theme="dark"] select option,
+html[data-theme="dark"] select optgroup {
   background-color: #0b0b0b;
   color: #f4f7fb;
 }
@@ -253,4 +308,35 @@ html[data-theme="dark"] .summary-rate-box {
 
 html[data-theme="dark"] .summary-rate-box .rate-amount {
   color: #f4f7fb;
+}
+/* =====================================================
+   FIX 4: Dark Mode Hero / Search Heading & Subtitle
+   ===================================================== */
+html[data-theme="dark"] .hero-title,
+html[data-theme="dark"] .hero-section h1,
+html[data-theme="dark"] .search-hero h1,
+html[data-theme="dark"] .page-hero h1,
+html[data-theme="dark"] .search-banner h1,
+html[data-theme="dark"] .hero-title *,
+html[data-theme="dark"] .hero-section h1 *,
+html[data-theme="dark"] .search-hero h1 * {
+  color: #f4f7fb !important;
+  -webkit-text-fill-color: #f4f7fb !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .hero-subtitle,
+html[data-theme="dark"] .hero-section p,
+html[data-theme="dark"] .search-hero p,
+html[data-theme="dark"] .page-hero p,
+html[data-theme="dark"] .search-banner p,
+html[data-theme="dark"] .hero-subtitle *,
+html[data-theme="dark"] .hero-section p *,
+html[data-theme="dark"] .search-hero p * {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  opacity: 1 !important;
 }
